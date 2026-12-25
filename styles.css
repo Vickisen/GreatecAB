@@ -1,3 +1,4 @@
+/* Layout: ljus och luftig one-pager med stora rundade kort, pillerknappar, pastellytor och mjuka rörelser. */
 :root {
   --bg: #ffffff;
   --soft: #f4f7ff;
@@ -320,5 +321,4 @@ section.soft { background: var(--soft); }
   .steps li::before { position: absolute; left: 0; top: -6px; margin: 0; }
 }
 
-/* paket */
-.plans { display: grid; grid-template-columns: repeat(3, 
+/*
