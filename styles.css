@@ -483,3 +483,34 @@ main [id] { scroll-margin-top: 84px; }
   .js .reveal, .js .intro { opacity: 1; transform: none; }
   .ledger { transform: none; }
 }
+
+/* prissidan */
+.nav ul a[aria-current] { color: var(--fg); background: var(--soft); }
+.price-hero { position: relative; padding-block: 64px 40px; }
+.price-intro { text-align: center; max-width: 720px; margin: 0 auto 52px; }
+.price-intro p { color: var(--muted); font-size: 1.15rem; margin-top: 18px; }
+.promise { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+.promise > * { min-width: 0; }
+.promise .sec-head { margin: 0; }
+.ticket { background: var(--surface); color: var(--fg); border-radius: var(--radius); padding: 32px; rotate: -1.5deg; box-shadow: var(--shadow); }
+.ticket dl { display: grid; grid-template-columns: 1fr auto; gap: 10px 16px; margin: 18px 0 0; }
+.ticket dd { margin: 0; text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.ticket dt:last-of-type, .ticket dd:last-of-type { border-top: 2px solid var(--fg); padding-top: 10px; font-weight: 700; }
+.cmp { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.cmp table { width: 100%; border-collapse: collapse; text-align: center; font-size: 0.97rem; }
+.cmp th, .cmp td { padding: 16px 12px; border-top: 1px solid var(--line); }
+.cmp thead th { border-top: 0; font-size: 1.2rem; font-weight: 800; }
+.cmp tbody th { text-align: left; font-weight: 700; padding-left: 24px; }
+.cmp .hl { background: var(--tint-blue); }
+.cmp .yes { color: var(--good); font-weight: 800; }
+.cmp .no { color: var(--muted); }
+.today { margin-top: 18px; }
+.today label { display: block; font-size: 0.9rem; margin-bottom: 6px; }
+.today input { width: 100%; font: 400 1rem var(--font-body); padding: 10px 14px; border-radius: 14px; border: 2px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: inherit; }
+.today p { margin-top: 8px; font-weight: 700; color: var(--accent); }
+.ask { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; background: var(--tint-blue); border-radius: 40px; padding: 40px; }
+.ask h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.ask p { color: var(--muted); margin-top: 10px; }
+.ask-band { padding-top: 0; }
+@media (max-width: 900px) { .promise { grid-template-columns: 1fr; gap: 32px; } }
+@media (max-width: 560px) { .cmp table { font-size: 0.82rem; } .cmp th, .cmp td { padding: 12px 6px; } .cmp tbody th { padding-left: 12px; } .ask { padding: 28px 20px; } }

@@ -125,12 +125,36 @@
   });
   $("priceCta").addEventListener("click", function () {
     var msg = $("msg");
-    if (!msg.value.trim()) {
+    if (msg && !msg.value.trim()) {
       msg.value = "Jag är intresserad av en offert: ca " + v.value + " verifikationer per månad, " + e.value + " anställda, " +
         (checked("form") === "ab" ? "aktiebolag" : "enskild firma") + ". Kalkylen visade " + $("price").textContent + " per månad.";
       msg.dispatchEvent(new Event("input"));
     }
   });
+
+  /* prissidan: exempelspecifikation och jämförelse med dagens kostnad */
+  document.querySelectorAll("[data-breakdown]").forEach(function (dl) {
+    var p = PRESETS[dl.getAttribute("data-breakdown")];
+    var rows = rowsFor(p.v, p.e, p.moms, p.form);
+    rows.concat([["Summa, exkl. moms", sum(rows)]]).forEach(function (r) {
+      var dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = r[0]; dd.textContent = fmt(r[1]);
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+  });
+  var nu = $("nu");
+  if (nu) {
+    var compare = function () {
+      var out = $("diff"), now = +nu.value;
+      out.hidden = !(now > 0);
+      if (out.hidden) return;
+      var d = now - sum(rowsFor(+v.value, +e.value, checked("moms"), checked("form")));
+      out.textContent = Math.round(d) === 0 ? "Samma månadskostnad som idag." :
+        fmt(Math.abs(d)) + (d > 0 ? " lägre" : " högre") + " per månad än idag.";
+    };
+    document.querySelectorAll("#v, #e, #nu, input[name=moms], input[name=form]").forEach(function (el) { el.addEventListener("input", compare); });
+    document.querySelectorAll("[data-preset]").forEach(function (b) { b.addEventListener("click", compare); });
+  }
 
   /* deadlines hos Skatteverket (omsättning upp till 40 mnkr) */
   var MONTHS = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
@@ -214,7 +238,10 @@
     document.querySelectorAll(".count").forEach(function (el) { counter.observe(el); });
   }
 
-  /* kontaktformulär */
+  $("year").textContent = new Date().getFullYear();
+
+  /* kontaktformulär (finns bara på startsidan) */
+  if (!$("form")) return;
   var msg = $("msg"), count = $("count");
   function words() { var t = msg.value.trim(); return t ? t.split(/\s+/).length : 0; }
   msg.addEventListener("input", function () {
@@ -259,6 +286,4 @@
     function sel() { var r = document.createRange(); r.selectNodeContents(t); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Markerad, tryck Ctrl+C"; }
     try { navigator.clipboard.writeText(t.textContent).then(function () { btn.textContent = "Kopierad"; }, sel); } catch (x) { sel(); }
   });
-
-  $("year").textContent = new Date().getFullYear();
 })();

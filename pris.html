@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pris – fast månadspris för bokföring, moms och lön | Greatec</title>
+  <meta name="description" content="Se Greatecs paket Start, Bas och Växa, jämför vad som ingår och räkna ut ditt ungefärliga månadspris.">
+  <meta name="theme-color" content="#0d1b3e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Greatec – Pris">
+  <meta property="og:description" content="Löpande bokföring, moms, lön och bokslut för dig som driver eget. Fast månadspris och egen kontaktperson.">
+  <meta property="og:locale" content="sv_SE">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%231f5eff'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='17' fill='%23fff' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (x) {}
+    document.documentElement.classList.add("js");
+  </script>
+</head>
+<body>
+    <a class="skip" href="#top">Hoppa till innehållet</a>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <header class="top" id="header">
+      <div class="wrap nav">
+        <a class="logo" href="index.html"><i aria-hidden="true">G</i>Greatec</a>
+        <nav aria-label="Huvudmeny">
+          <ul id="menu">
+            <li><a href="index.html#om">Om oss</a></li>
+            <li><a href="index.html#tjanster">Tjänster</a></li>
+            <li><a href="index.html#datum">Viktiga datum</a></li>
+            <li><a href="pris.html" aria-current="page">Pris</a></li>
+            <li><a href="index.html#fragor">Frågor</a></li>
+          </ul>
+        </nav>
+        <button class="icon-btn" type="button" id="theme" aria-label="Byt till mörkt läge" title="Byt färgläge">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        </button>
+        <a class="btn sm hide-sm" href="index.html#kontakt">Kontakta oss</a>
+        <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-controls="menu" aria-expanded="false" aria-label="Öppna menyn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="hero-band">
+        <span class="blob b1" data-parallax="0.15" aria-hidden="true"></span>
+        <span class="blob b3" data-parallax="0.08" aria-hidden="true"></span>
+        <div class="wrap price-hero">
+          <div class="price-intro">
+            <h1 class="intro" style="--d:0">Fast pris. Växla upp när du växer.</h1>
+            <p class="intro" style="--d:1">Välj paketet som liknar ditt företag, eller räkna fram ett eget pris längre ner. Exempelpriser exklusive moms.</p>
+          </div>
+          <div class="plans">
+            <article class="plan reveal" style="--d:0">
+              <h3>Start</h3>
+              <p class="for">Enskild firma med få affärshändelser</p>
+              <p class="price"><span data-plan="start">–</span><small>/mån</small></p>
+              <ul>
+                <li>Upp till 20 verifikationer</li>
+                <li>Moms per kvartal</li>
+                <li>Månadsrapport</li>
+              </ul>
+              <button class="btn ghost" type="button" data-preset="start">Räkna på Start</button>
+            </article>
+            <article class="plan featured reveal" style="--d:1">
+              <span class="badge">Mest valt</span>
+              <h3>Bas</h3>
+              <p class="for">Aktiebolag med en anställd</p>
+              <p class="price"><span data-plan="bas">–</span><small>/mån</small></p>
+              <ul>
+                <li>Upp till 60 verifikationer</li>
+                <li>Moms per kvartal</li>
+                <li>Lön för 1 anställd</li>
+                <li>Egen kontaktperson</li>
+              </ul>
+              <button class="btn light" type="button" data-preset="bas">Räkna på Bas</button>
+            </article>
+            <article class="plan reveal" style="--d:2">
+              <h3>Växa</h3>
+              <p class="for">Aktiebolag med personal</p>
+              <p class="price"><span data-plan="vaxa">–</span><small>/mån</small></p>
+              <ul>
+                <li>Upp till 150 verifikationer</li>
+                <li>Moms per månad</li>
+                <li>Lön för 5 anställda</li>
+                <li>Kvartalsgenomgång</li>
+              </ul>
+              <button class="btn ghost" type="button" data-preset="vaxa">Räkna på Växa</button>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <section class="dark-band">
+        <div class="wrap promise">
+          <div class="sec-head reveal">
+            <span class="eyebrow">Tydliga priser</span>
+            <h2>Du ser vad du betalar för.</h2>
+            <p>Fast månadspris efter verifikationer, anställda, moms och bolagsform. Inga timdebiteringar för frågor du ställer i förbifarten.</p>
+          </div>
+          <div class="ticket reveal" style="--d:1">
+            <span class="label">Exempel: paket Bas, per månad</span>
+            <dl data-breakdown="bas"></dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="jamfor">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="eyebrow">Jämför</span>
+            <h2>Vilket paket passar dig?</h2>
+            <p>Så skiljer sig paketen åt, rad för rad.</p>
+          </div>
+          <div class="cmp reveal">
+            <table>
+              <thead><tr><th scope="col"><span class="sr">Innehåll</span></th><th scope="col">Start</th><th scope="col" class="hl">Bas</th><th scope="col">Växa</th></tr></thead>
+              <tbody>
+<tr><th scope="row">Verifikationer per månad</th><td>Upp till 20</td><td class="hl">Upp till 60</td><td>Upp till 150</td></tr>
+<tr><th scope="row">Löpande bokföring</th><td><span class="yes">✓<span class="sr"> Ingår</span></span></td><td class="hl"><span class="yes">✓<span class="sr"> Ingår</span></span></td><td><span class="yes">✓<span class="sr"> Ingår</span></span></td></tr>
+<tr><th scope="row">Momsdeklaration</th><td>Per kvartal</td><td class="hl">Per kvartal</td><td>Per månad</td></tr>
+<tr><th scope="row">Lön</th><td><span class="no">–<span class="sr"> Ingår inte</span></span></td><td class="hl">1 anställd</td><td>5 anställda</td></tr>
+<tr><th scope="row">Egen kontaktperson</th><td><span class="yes">✓<span class="sr"> Ingår</span></span></td><td class="hl"><span class="yes">✓<span class="sr"> Ingår</span></span></td><td><span class="yes">✓<span class="sr"> Ingår</span></span></td></tr>
+<tr><th scope="row">Månadsrapport</th><td><span class="yes">✓<span class="sr"> Ingår</span></span></td><td class="hl"><span class="yes">✓<span class="sr"> Ingår</span></span></td><td><span class="yes">✓<span class="sr"> Ingår</span></span></td></tr>
+<tr><th scope="row">Kvartalsgenomgång</th><td><span class="no">–<span class="sr"> Ingår inte</span></span></td><td class="hl"><span class="no">–<span class="sr"> Ingår inte</span></span></td><td><span class="yes">✓<span class="sr"> Ingår</span></span></td></tr>
+<tr><th scope="row">Bokslut och årsredovisning</th><td>Separat</td><td class="hl">Separat</td><td>Separat</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="rakna" class="soft">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="eyebrow">Räkna på det</span>
+            <h2>Vad skulle din bokföring kosta?</h2>
+            <p>Dra i reglagen så räknar kalkylatorn ut ett ungefärligt månadspris.</p>
+          </div>
+          <div class="calc reveal" id="kalkyl">
+            <div class="panel">
+              <div class="field">
+                <div class="row"><label for="v">Verifikationer per månad</label><output id="vOut" for="v">40</output></div>
+                <input id="v" type="range" min="5" max="300" step="5" value="40">
+              </div>
+              <div class="field">
+                <div class="row"><label for="e">Anställda på lön</label><output id="eOut" for="e">0</output></div>
+                <input id="e" type="range" min="0" max="20" step="1" value="0">
+              </div>
+              <fieldset class="field seg" id="moms-field">
+                <legend>Momsredovisning</legend>
+                <label><input type="radio" name="moms" value="0"><span>Ingen moms</span></label>
+                <label><input type="radio" name="moms" value="kv" checked><span>Kvartal</span></label>
+                <label><input type="radio" name="moms" value="man"><span>Månad</span></label>
+              </fieldset>
+              <fieldset class="field seg" id="bokslut-field">
+                <legend>Bolagsform</legend>
+                <label><input type="radio" name="form" value="ef" checked><span>Enskild firma</span></label>
+                <label><input type="radio" name="form" value="ab"><span>Aktiebolag</span></label>
+              </fieldset>
+            </div>
+            <div class="total" aria-live="polite">
+              <span class="label">Ungefärligt pris per månad</span>
+              <span class="big" id="price">0 kr</span>
+              <dl id="breakdown"></dl>
+              <small>Exempelpris exklusive moms. Bokslut och årsredovisning faktureras separat en gång per år.</small>
+              <div class="today">
+                <label for="nu">Vad betalar du idag? (kr/mån, valfritt)</label>
+                <input id="nu" type="number" min="0" step="100" inputmode="numeric" placeholder="t.ex. 3000">
+                <p id="diff" hidden></p>
+              </div>
+              <a class="btn light" href="index.html#kontakt" id="priceCta">Få en offert på det här</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="prisfragor">
+        <div class="wrap faq-wrap">
+          <div class="reveal">
+            <span class="eyebrow">Frågor och svar</span>
+            <h2>Frågor om priset.</h2>
+          </div>
+          <div class="faq reveal" style="--d:1">
+<details><summary>Hur räknas månadspriset ut?</summary><div class="ans"><p>Priset bygger på antalet verifikationer per månad, antalet anställda på lön, hur ofta du redovisar moms och din bolagsform.</p></div></details>
+<details><summary>Ingår bokslut och årsredovisning?</summary><div class="ans"><p>Nej, bokslut och årsredovisning faktureras separat en gång per år.</p></div></details>
+<details><summary>Kostar det extra att ställa frågor?</summary><div class="ans"><p>Vi tar ingen timdebitering för frågor du ställer i förbifarten. Du har en egen kontaktperson och får svar nästa vardag.</p></div></details>
+<details><summary>Är priserna inklusive moms?</summary><div class="ans"><p>Nej, alla priser på sidan är exklusive moms.</p></div></details>
+<details><summary>Vad kostar första samtalet?</summary><div class="ans"><p>Ingenting. Det tar 30 minuter.</p></div></details>
+<details><summary>Kan jag byta till er från en annan byrå?</summary><div class="ans"><p>Ja. Vi tar över från din nuvarande byrå eller ditt eget system med SIE-fil och ingående balanser.</p></div></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="ask-band">
+        <div class="wrap">
+          <div class="ask reveal">
+            <div>
+              <h2>Osäker på vilket paket du behöver?</h2>
+              <p>Boka 30 minuter, kostnadsfritt, så går vi igenom det tillsammans.</p>
+            </div>
+            <a class="btn lg shine" href="index.html#kontakt">Kontakta oss <span class="arr" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <div class="brand">
+          <a class="logo" href="#top"><i aria-hidden="true">G</i>Greatec</a>
+          <q>Debet ska vara lika med kredit. Resten är detaljer.</q>
+        </div>
+        <div>
+          <span class="label">Tjänster</span>
+          <ul>
+            <li><a href="index.html#tjanster">Löpande bokföring</a></li>
+            <li><a href="index.html#tjanster">Moms och lön</a></li>
+            <li><a href="index.html#tjanster">Bokslut</a></li>
+            <li><a href="pris.html">Priser</a></li>
+          </ul>
+        </div>
+        <div>
+          <span class="label">Kontakt</span>
+          <ul>
+            <li>lana@greatec.se</li>
+            <li>0760262985</li>
+            <li>Vardagar 09–16</li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap legal">
+        <span>© <span id="year">2026</span> Greatec · Demosida. Uppgifter och priser är exempel.</span>
+        <a href="#top">Till toppen ↑</a>
+      </div>
+    </footer>
+  <script src="script.js"></script>
+</body>
+</html>

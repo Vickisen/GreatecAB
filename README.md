@@ -1,6 +1,6 @@
 # Greatec
 
-Hemsida för Greatec, en redovisningsbyrå för småföretag och enskilda firmor. Statisk one-pager: `index.html`, `styles.css` och `script.js`, utan byggsteg.
+Hemsida för Greatec, en redovisningsbyrå för småföretag och enskilda firmor. Statisk sajt: startsidan `index.html` och prissidan `pris.html`, med gemensamma `styles.css` och `script.js`, utan byggsteg. Paketens innehåll står i både `index.html` och `pris.html`.
 
 ## Innehåll
 
